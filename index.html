@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STARFALL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <div class="scanlines"></div>
+
+  <!-- Starfield warp transition overlay -->
+  <canvas id="warpCanvas"></canvas>
+
+  <div class="audio-prompt" id="audioPrompt">
+    <span class="audio-icon">&#128266;</span>
+    <span>Turn up your audio</span>
+  </div>
+
+  <div class="screen active" id="introScreen">
+    <h1 class="game-title">
+      <span class="title-line">STAR</span>
+      <span class="title-line accent">FALL</span>
+    </h1>
+    <p class="click-hint">click anywhere to begin</p>
+  </div>
+
+  <div class="screen" id="shipSelect">
+    <h2 class="section-title">select your ship</h2>
+    <div class="ship-grid">
+      <div class="ship-card" data-ship="viper">
+        <canvas class="ship-preview" width="180" height="180"></canvas>
+        <div class="ship-info">
+          <h3>Viper</h3>
+          <p class="ship-stat">balanced</p>
+          <div class="ship-bars">
+            <div class="stat-bar"><span>SPD</span><div class="bar"><div class="bar-fill" style="width:60%"></div></div></div>
+            <div class="stat-bar"><span>TRN</span><div class="bar"><div class="bar-fill" style="width:60%"></div></div></div>
+            <div class="stat-bar"><span>TRL</span><div class="bar"><div class="bar-fill" style="width:60%"></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ship-card" data-ship="reaper">
+        <canvas class="ship-preview" width="180" height="180"></canvas>
+        <div class="ship-info">
+          <h3>Reaper</h3>
+          <p class="ship-stat">fast turns</p>
+          <div class="ship-bars">
+            <div class="stat-bar"><span>SPD</span><div class="bar"><div class="bar-fill" style="width:70%"></div></div></div>
+            <div class="stat-bar"><span>TRN</span><div class="bar"><div class="bar-fill" style="width:90%"></div></div></div>
+            <div class="stat-bar"><span>TRL</span><div class="bar"><div class="bar-fill" style="width:45%"></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ship-card" data-ship="drift">
+        <canvas class="ship-preview" width="180" height="180"></canvas>
+        <div class="ship-info">
+          <h3>Drift</h3>
+          <p class="ship-stat">smooth trail</p>
+          <div class="ship-bars">
+            <div class="stat-bar"><span>SPD</span><div class="bar"><div class="bar-fill" style="width:50%"></div></div></div>
+            <div class="stat-bar"><span>TRN</span><div class="bar"><div class="bar-fill" style="width:55%"></div></div></div>
+            <div class="stat-bar"><span>TRL</span><div class="bar"><div class="bar-fill" style="width:95%"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="btn" id="startBtn">start</button>
+  </div>
+
+  <div class="hud hidden" id="hud">
+    <div class="hud-left">
+      <div class="hud-item"><span class="hud-label">score</span><span class="hud-val" id="scoreDisplay">0</span></div>
+      <div class="hud-item"><span class="hud-label">combo</span><span class="hud-val combo" id="comboDisplay">x1</span></div>
+    </div>
+    <div class="hud-center">
+      <div class="hud-item wave"><span class="hud-label">wave</span><span class="hud-val" id="waveDisplay">1</span></div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-item"><span class="hud-label">enemies</span><span class="hud-val" id="enemyDisplay">0</span></div>
+      <div class="hud-item best"><span class="hud-label">best</span><span class="hud-val" id="bestDisplay">0</span></div>
+    </div>
+  </div>
+
+  <div class="screen" id="gameOverScreen">
+    <div class="go-panel">
+      <h2 class="go-title">run complete</h2>
+      <div class="fs-label">final score</div>
+      <div class="fs-value" id="finalScore">0</div>
+      <div class="score-details">
+        <div class="sd-item"><span class="sd-label">best</span><span id="finalBest">0</span></div>
+        <div class="sd-item"><span class="sd-label">wave</span><span id="finalWave">1</span></div>
+        <div class="sd-item"><span class="sd-label">time</span><span id="finalTime">0s</span></div>
+      </div>
+      <div class="go-buttons">
+        <button class="btn" id="playAgainBtn">play again</button>
+        <button class="btn ghost" id="changeShipBtn">change ship</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="sound-btn hidden" id="soundToggleBtn" title="Toggle sound">&#128266;</button>
+
+  <p class="credit">music: Etirwer (Looped) by Kistol &middot; CC0</p>
+
+  <script src="game.js"></script>
+</body>
+</html>
